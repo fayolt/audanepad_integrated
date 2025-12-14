@@ -1,0 +1,68 @@
+@model EmployeeViewModel
+@{
+    ViewBag.Title = "AUDA-NEPAD Integrated Information Management System";
+    Layout = "_NEPADStaffLayoutLanding";
+
+}
+
+
+    
+<input hidden asp-for="ProgrammeCategoryMain" class="k-textbox" style="width:100%" value="@Model.ProgrammeCategoryMain">
+<input hidden asp-for="ProcurementCategoryMain" class="k-textbox" style="width:100%" value="@Model.ProcurementCategoryMain">
+
+
+<div id="getstaffwindow">
+</div>
+<div id="windowstaff"></div>
+<div id="staffposwindow">
+</div>
+<div id="windowstaffpos">
+</div>
+
+<div id="example">
+    <div id="dialog">
+    </div>
+    <div id="undo">
+    </div>
+</div>
+
+
+
+
+
+
+<script>
+
+  $(document).ready(function(){
+
+    var programmingtasks = $("#ProgrammeCategoryMain").val();  
+    var procurementtasks = $("#ProcurementCategoryMain").val();  
+
+
+    $("#windowstaff").append("<div id='getstaffwindow'></div>");
+
+               var wnd2 = $("#getstaffwindow").kendoWindow({
+                    actions: ["Close"],
+                    draggable: true,
+                   modal: true,
+                   animation: false,
+                    resizable: false,
+                  content: "/NEPADStaff/ChooseModule?programmingtasks=" + programmingtasks + "&procurementtasks=" + procurementtasks,
+                   width: 930,
+                   height: 300,
+
+                   // title: "Add A Workplan Cycle",
+                  // close: onClose,
+                    deactivate: function () {
+                        this.destroy();
+                    }
+
+              }).data("kendoWindow");
+
+               wnd2.title(false);
+              wnd2.center().open();
+
+
+  });
+</script>
+

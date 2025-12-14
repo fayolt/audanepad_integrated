@@ -1,0 +1,190 @@
+﻿@model EmployeeViewModel
+@{
+    ViewBag.Title = "AUDA-NEPAD Programming and Planning System";
+    Layout = "_NEPADStaffLayout2";
+
+}
+
+
+
+
+<h1 style="font-family: Faktslab;">Dashboard</h1>
+
+
+@* <div class="breadcrumb">
+    <h1>Blank</h1>
+    <ul>
+        <li><a href="">Pages</a></li>
+        <li>Blank</li>
+    </ul>
+</div> *@
+                <div class="separator-breadcrumb border-top"></div>
+
+               <div class="row">
+                    <div class="col-md-6">
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <div class="card-title mb-3"> Distribution of Contributions to MTP Priorities (Based on Workplan)</div>
+                                    <input hidden asp-for="DispatchCycle_Id" class="k-textbox" style="width:100%" value="@Model.DispatchCycle_Id">
+                                    @(Html.Kendo().Chart()
+                                    .Name("mtp_contr")
+                                    .ChartArea(chartArea => chartArea
+                                        .Background("transparent"))
+                                    .Title(title => title
+                                    //    .Text("Share of Internet Population Growth")
+                                        .Position(ChartTitlePosition.Bottom)
+                                    )
+                                    .Legend(legend => legend
+                                        .Visible(false)
+                                    )
+                                    .SeriesDefaults(series =>
+                                        series.Donut().StartAngle(150)
+                                    )
+                                    .DataSource(ds => ds.Read(read => read.Action("_GetInstitutionalMTPContributions_Division", "Admin", new {cycleid=Model.DispatchCycle_Id})))
+                                    .Series(series =>
+                                    {
+
+
+                                        series.Donut("DValue", "DName")
+                            
+                                        .Name(@Model.FisYear)
+                                        .Labels(labels => labels
+                                            .Visible(true)
+                                            .Distance(20)
+                                            .Position(ChartSeriesLabelsPosition.OutsideEnd)
+                                            .Template("#= category # \n #= value#%")
+                                            .Background("transparent")
+                                        );
+                                    })
+                                    .Tooltip(tooltip => tooltip
+                                        .Visible(true)
+                                        .Template("#= dataItem.DNameOther # (#= series.name #): #= value #%")
+                                    // .Template("#= category # (#= series.name #): #= value #%")
+                                    )
+                                    .SeriesColors("#02203b", "#166f99", "#0399d4", "#89CFF0", "#B0DFE5", "#e9eaf7")
+                                )
+                              
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <div class="card-title mb-3">Distribution of Contributions to Strategic Priorities (Based on Workplan)</div>
+                                 
+                                 @(Html.Kendo().Chart()
+                                .Name("stra_contr")
+                                .ChartArea(chartArea => chartArea
+                                    .Background("transparent"))
+                                .Title(title => title
+                                //    .Text("Share of Internet Population Growth")
+                                    .Position(ChartTitlePosition.Bottom)
+                                )
+                                .Legend(legend => legend
+                                    .Visible(false)
+                                )
+                                .SeriesDefaults(series =>
+                                    series.Donut().StartAngle(150)
+                                )
+                                .DataSource(ds => ds.Read(read => read.Action("_GetInstitutionalStraContributions_Division", "Admin", new {cycleid=Model.DispatchCycle_Id})))
+                                .Series(series =>
+                                {
+
+
+                                    series.Donut("DValue", "DName")
+                        
+                                    .Name(@Model.FisYear)
+                                    .Labels(labels => labels
+                                        .Visible(true)
+                                        .Distance(20)
+                                        .Position(ChartSeriesLabelsPosition.OutsideEnd)
+                                        .Template("#= category # \n #= value#%")
+                                        .Background("transparent")
+                                    );
+                                })
+                                .Tooltip(tooltip => tooltip
+                                    .Visible(true)
+                                    .Template("#= dataItem.DNameOther # (#= series.name #): #= value #%")
+                                   // .Template("#= category # (#= series.name #): #= value #%")
+                                )
+                                .SeriesColors("#02203b", "#166f99", "#0399d4", "#89CFF0", "#B0DFE5", "#e9eaf7", "#a0a700")
+                            )
+                            </div>
+                        </div>
+                    </div>
+
+      
+                </div> 
+
+<br \>
+                 @* <div class="separator-breadcrumb border-top"></div>
+
+
+@(Html.Kendo().Map()
+      .Name("map")
+      .Zoom(3)
+      .Layers(layers =>
+      {
+          layers.Add()
+             .Style(style => style.Fill(fill => fill.Opacity(0.7)))
+             .Type(MapLayerType.Shape)
+             .DataSource(dataSource => dataSource
+                 .GeoJson()
+                 .Read(read => read.Url(Url.Content("~/shared/dataviz/map/africa.geo.json")))
+             );
+      })
+    .Events(events => events
+        .ShapeCreated("onShapeCreated")
+        .ShapeFeatureCreated("onShapeFeatureCreated")
+        .ShapeMouseEnter("onShapeMouseEnter")
+        .ShapeMouseLeave("onShapeMouseLeave")
+     )
+) *@
+
+
+            
+
+
+
+
+
+    <!-- Chroma.js used to colorize the map in the demo -->
+    <script src=@Url.Content("~/shared/dataviz/map/js/chroma.min.js")></script>
+
+     <script>
+        var scale;
+        $(document).ready( function () {
+            scale = chroma
+                .scale(["white", "green"])
+                .domain([100000, 100000000]);
+        });
+
+        function onShapeCreated(e) {
+            var shape = e.shape;
+            var users = shape.dataItem.properties.pop_est;
+            if (users) {
+                var color = scale(users).hex();
+                shape.options.fill.set("color", color);
+            }
+        }
+
+        function onShapeFeatureCreated(e) {
+            e.group.options.tooltip = {
+                content: e.properties.name,
+                position: "cursor",
+                offset: 10,
+                width: 80
+            };
+        }
+
+        function onShapeMouseEnter(e) {
+            e.shape.options.set("fill.opacity", 1);
+        }
+
+        function onShapeMouseLeave(e) {
+            e.shape.options.set("fill.opacity", 0.7);
+        }
+    </script>
+
+
+

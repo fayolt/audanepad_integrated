@@ -1,0 +1,470 @@
+
+
+
+
+@model EmployeeViewModel
+
+<form id="addform">
+
+   
+    <div class="form-body" style="padding: 1.25rem;">
+            <input hidden asp-for="Employee_Id" class="k-textbox" style="width:100%" value="@Model.Employee_Id">
+
+
+
+            <div class="div3">
+
+            <div class="alert alert-info" role="alert">
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <strong>NOTE: </strong> Please ensure that every AUDA-NEPAD staff is mapped to AT MOST one PRIMARY directorate and one PRIMARY division/unit.
+                </div>
+
+                 <br \>
+
+               <div ><h4 style="color:#807878"><span id="costinfo">@Model.First_Name @Model.Last_Name </span></h4></div>
+
+               <br \>
+                @(Html.Kendo().Grid<EmployeeMappingViewModel>()
+                        .Name("grid_wpemployee")
+                        .Columns(columns =>
+                        {
+                            columns.Bound(c => c.Transaction_IdDir).Hidden();
+                            columns.Bound(c => c.Directorate_IdGM).Hidden();
+                         
+        
+                            columns.Bound(c => c.DirectorateName).ClientTemplate("#=DirectorateName.CategoryName#").Title("Directorate");
+                            columns.Bound(c => c.MappingStatusDir).ClientTemplate("#=MappingStatusDir.CategoryName#").Title("Map Type").Width(50);
+                                                                    
+
+                            columns.Command(command => { command.Edit().Text(" Edit").IconClass("k-icon k-i-track-changes"); }).Width(30);
+                            columns.Command(command => { command.Destroy().Text(" Delete").IconClass("k-icon k-i-delete"); }).Width(30);
+
+                        })
+                        .ToolBar(toolbar => toolbar.Create().Text(" Add Directorate").IconClass("k-icon k-i-plus-outline"))
+                        .Editable(editable => editable.Mode(GridEditMode.InLine))
+                        .Resizable(r=>r.Columns(true))
+                        .DataSource(dataSource => dataSource
+                            .Ajax()
+                            .Model(model =>
+                            {
+                                model.Id(p => p.Transaction_IdDir);
+                                model.Field(p => p.Transaction_IdDir).Editable(false);
+                                model.Field(p => p.DirectorateName).DefaultValue(
+                                    ViewData["defaultDirectorateName"] as CategoryViewModel);
+                                model.Field(p => p.MappingStatusDir).DefaultValue(
+                                    ViewData["defaultMappingStatusDir"] as CategoryViewModel);
+                            })
+                            .Read(read => read.Action("WP_EmployeeDirectorates_Read", "Admin", new {employeeid=Model.Employee_Id}))
+                            .Model(model => 
+                                {
+                                    model.Id(p => p.Transaction_IdDir);
+                                    //model.Field(field => field.LookUp_Status).Editable(false);
+                                })
+                            .Create(create => create.Action("WP_EmployeeDirectorates_Create", "Admin", new {employeeid=Model.Employee_Id}))
+                            .Update(update => update.Action("WP_EmployeeDirectorates_Update", "Admin", new {employeeid=Model.Employee_Id}))
+                            .Destroy(destroy => destroy.Action("WP_EmployeeDirectorates_Delete", "Admin", new {employeeid=Model.Employee_Id}))
+                        // .PageSize(20)
+                            .Events(events => events.Error("error_handler")
+                                                    .RequestEnd("onRequestWPEmployeeName"))
+                            
+                        )
+                )
+
+
+                <br \>
+                 <br \>
+                @(Html.Kendo().Grid<EmployeeMappingViewModel>()
+                        .Name("grid_wpemployeediv")
+                        .Columns(columns =>
+                        {
+                            columns.Bound(c => c.Transaction_IdDiv).Hidden();
+                            columns.Bound(c => c.Division_IdGM).Hidden();
+                         
+        
+                            columns.Bound(c => c.DivisionName).ClientTemplate("#=DivisionName.CategoryName#").Title("Division");
+                            columns.Bound(c => c.MappingStatusDiv).ClientTemplate("#=MappingStatusDiv.CategoryName#").Title("Map Type").Width(50);
+                                                                    
+
+                            columns.Command(command => { command.Edit().Text(" Edit").IconClass("k-icon k-i-track-changes"); }).Width(30);
+                            columns.Command(command => { command.Destroy().Text(" Delete").IconClass("k-icon k-i-delete"); }).Width(30);
+
+                        })
+                        .ToolBar(toolbar => toolbar.Create().Text(" Add Division").IconClass("k-icon k-i-plus-outline"))
+                        .Editable(editable => editable.Mode(GridEditMode.InLine))
+                        .Resizable(r=>r.Columns(true))
+                        .DataSource(dataSource => dataSource
+                            .Ajax()
+                            .Model(model =>
+                            {
+                                model.Id(p => p.Transaction_IdDiv);
+                                model.Field(p => p.Transaction_IdDiv).Editable(false);
+                                model.Field(p => p.DivisionName).DefaultValue(
+                                    ViewData["defaultDivisionName"] as CategoryViewModel);
+                                model.Field(p => p.MappingStatusDiv).DefaultValue(
+                                    ViewData["defaultMappingStatusDiv"] as CategoryViewModel);
+                            })
+                            .Read(read => read.Action("WP_EmployeeDivisions_Read", "Admin", new {employeeid=Model.Employee_Id}))
+                            .Model(model => 
+                                {
+                                    model.Id(p => p.Transaction_IdDiv);
+                                    //model.Field(field => field.LookUp_Status).Editable(false);
+                                })
+                            .Create(create => create.Action("WP_EmployeeDivision_Create", "Admin", new {employeeid=Model.Employee_Id}))
+                            .Update(update => update.Action("WP_EmployeeDivision_Update", "Admin", new {employeeid=Model.Employee_Id}))
+                            .Destroy(destroy => destroy.Action("WP_EmployeeDivision_Delete", "Admin", new {employeeid=Model.Employee_Id}))
+                        // .PageSize(20)
+                            .Events(events => events.Error("error_handler")
+                                                    .RequestEnd("onRequestWPEmployeeNameDiv"))
+                            
+                        )
+                )
+
+                
+            
+            
+            
+            </div>
+            
+
+           
+
+
+
+
+                @* <div class="div3">
+
+                                <div id="targetDivStaffa_act" class="rssedStaffa_act">
+                                </div>
+                                <br />
+
+                                <div style="align-content:center; text-align:center">
+                                    <a class="k-button" id="btnSubmita_act">
+                                        <span class="k-icon k-i-save"></span> Save
+                                    </a>
+
+                                    <a class="k-button" id="btnCloseStaffa_act">
+                                        <span class="k-icon k-i-cancel"></span> Close
+                                    </a>
+                                </div>
+                    </div>
+                 *@
+
+
+    </div>
+
+
+
+
+
+</form>
+
+
+
+
+
+
+
+<script>
+    
+    $("#btnCloseStaffa_act").click(function () {
+        $(".k-window-content").each(function () {
+            $(this).data("kendoWindow").close();
+        });
+    });
+
+
+    function onDropDownChange()  
+    {  
+
+
+    }
+
+
+
+$("#btnSubmita_act").click(function (e) {
+///"use strict";
+//var connection = new signalR.HubConnectionBuilder().withUrl("/notificationhubserver").build();
+
+
+   
+
+    var fname = $("#First_Name").val();  
+    var lname = $("#Last_Name").val();  
+    var eemail = $("#Email").val();  
+    var dirid = $("#Directorate_Id").val();  
+    var divid= $("#Division_Id").val();  
+
+
+  
+
+    
+
+
+
+    if(fname === "" && typeof fname === "string")
+    {
+        $('#targetDivStaffa_act').empty();
+        $('<span class="alert alert-warning" style="display: block;font-size: 100%">No Entry : Please enter the first name </span>').appendTo('.rssedStaffa_act');
+    }
+    else if(lname === "" && typeof lname === "string")
+    {
+        $('#targetDivStaffa_act').empty();
+        $('<span class="alert alert-warning" style="display: block;font-size: 100%">No Entry : Please enter the last name </span>').appendTo('.rssedStaffa_act');
+    }
+    else  if(dirid === "" && typeof dirid === "string")
+    {
+        $('#targetDivStaffa_act').empty();
+        $('<span class="alert alert-warning" style="display: block;font-size: 100%">No Selection : Please select the directorate. </span>').appendTo('.rssedStaffa_act');
+    }
+    else  if(divid === "" && typeof divid === "string")
+    {
+        $('#targetDivStaffa_act').empty();
+        $('<span class="alert alert-warning" style="display: block;font-size: 100%">No Selection : Please select the division. </span>').appendTo('.rssedStaffa_act');
+    }
+    else
+    {
+        //Work on this...
+        $.ajax({
+                type: "POST",
+                url: '/Admin/EditEmployeeNew',     //your action
+                data: $('#addform').serialize(),   //your form name.it takes all the values of model
+                dataType: 'json',
+                success: function (result) {
+                    var response = result.rtnmsg;
+                   // var actcount=result.rtncount;
+
+                    if (response == "success") {
+                                $('#targetDivStaffa_act').empty();
+                                $('<span class="alert alert-success" style="display: block;font-size: 100%">Success : Employee Saved Successfully. </span>').appendTo('.rssedStaffa_act');
+
+
+                                var grid = $('#grid_main').data("kendoGrid");
+
+                                grid.dataSource.transport.options.read.url = "/Admin/Trans_Employee_Read";
+                                grid.dataSource.read();
+                               
+
+
+                    }
+                    else if (response == "doesnotexist") {
+                            $('#targetDivStaffa_act').empty();
+                            $('<span class="alert alert-danger" style="display: block;font-size: 100%">Unable to Save. Employee Does Not Exist. </span>').appendTo('.rssedStaffa_act');
+                            //$('#targetDivStaffa').empty();
+                    }
+                    else {
+                            $('#targetDivStaffa_act').empty();
+                            $('<span class="alert alert-danger" style="display: block;font-size: 100%">Unknown Error: Please try Again </span>').appendTo('.rssedStaffa_act');
+                            //$('#targetDivStaffa').empty();
+                    }
+
+                },
+                error: function (data) {
+                        $('#targetDivStaffa_act').empty();
+                        $('<span class="alert alert-danger" style="display: block;font-size: 100%">Error: Error Occurred whiles saving </span>').appendTo('.rssedStaffa_act');
+                        //$('#targetDivStaffa').empty();
+                }
+            });
+
+
+    }
+
+
+
+
+
+
+
+
+
+
+
+        
+    
+    
+    return false;
+});
+
+
+
+
+
+
+</script>
+
+
+<style>
+
+.div1 {
+    width: 50%;
+    float: left;
+    height: 100%;
+}
+.div2 {
+    width: 50%;
+    float: right;
+    height: 100%;
+}
+
+.div3 {
+    width: 100%;
+    float: right;
+    height: 100%;
+}
+/*TOOLTIP*/
+.k-widget.k-tooltip{
+        color: #353623;
+        background-color: #f6f7e1;
+        border-color: #f6f7e1;
+
+}
+
+/*SWITCH ON*/
+
+    .k-switch-on .k-switch-container {
+        border-color: #13ad28;
+        color: #c5fcd4;
+        background-color: #c5fcd4;
+    }
+
+    .k-switch-on .k-switch-handle {
+        border-color: #13ad28;
+        color: #fff;
+        background-color: #13ad28
+    }
+
+    .k-switch-on:hover .k-switch-container {
+        border-color: #13ad28;
+        color: #c5fcd4;
+        background-color: #c5fcd4;
+    }
+
+    .k-switch-on:hover .k-switch-handle {
+        border-color: #13ad28;
+        color: #fff;
+        background-color: #13ad28;
+    }
+
+
+    .k-switch-on:active .k-switch-container {
+        border-color: #13ad28;
+        color: #c5fcd4;
+        background-color: #c5fcd4
+    }
+
+    .k-switch-on:active .k-switch-handle {
+        border-color: #13ad28;
+        color: #fff;
+        background-color: #13ad28
+    }
+
+
+
+    .k-switch-on:visited .k-switch-container {
+        border-color: #13ad28;
+        color: #c5fcd4;
+        background-color: #c5fcd4;
+    }
+
+    .k-switch-on:visited .k-switch-handle{
+        border-color: #13ad28;
+        color: #fff;
+        background-color: #13ad28;
+    }
+
+
+    .k-switch-on:focus .k-switch-container {
+        border-color: #13ad28;
+        color: #c5fcd4;
+        background-color: #c5fcd4;
+    }
+
+    .k-switch-on:focus .k-switch-handle {
+        border-color: #13ad28;
+        color: #fff;
+        background-color: #13ad28;
+    }
+
+
+
+
+    /*SWITCH OFF*/
+
+    .k-switch-off .k-switch-container {
+        border-color: #c5c7c9;
+        color: #fff;
+        background-color: #fff;
+    }
+
+    .k-switch-off .k-switch-handle {
+        border-color: #c5c7c9;
+        color: #fff;
+        background-color: #c5c7c9;
+    }
+
+
+
+    .k-switch-off:hover .k-switch-container {
+        border-color: #c5c7c9;
+        color: #fff;
+        background-color: #fff;
+    }
+
+    .k-switch-off:hover .k-switch-handle {
+        border-color: #c5c7c9;
+        color: #fff;
+        background-color: #c5c7c9;
+    }
+
+
+    .k-switch-off:active .k-switch-container {
+        border-color: #c5c7c9;
+        color: #fff;
+        background-color: #fff;
+    }
+
+    .k-switch-off:active .k-switch-handle {
+        border-color: #c5c7c9;
+        color: #fff;
+        background-color: #c5c7c9;
+    }
+
+
+    .k-switch-off:visited .k-switch-container {
+        border-color: #c5c7c9;
+        color: #fff;
+        background-color: #fff;
+    }
+
+    .k-switch-off:visited .k-switch-handle {
+        border-color: #c5c7c9;
+        color: #fff;
+        background-color: #c5c7c9;
+    }
+
+    .k-switch-off:focus .k-switch-container {
+        border-color: #c5c7c9;
+        color: #fff;
+        background-color: #fff;
+    }
+
+    .k-switch-off:focus .k-switch-handle {
+        border-color: #c5c7c9;
+        color: #fff;
+        background-color: #c5c7c9;
+    }
+
+
+
+</style>
+
+
+
+
+
+
+
+
+
+
+
+

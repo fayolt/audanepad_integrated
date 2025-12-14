@@ -1,0 +1,478 @@
+
+
+
+
+@model WP_WorkPlanSummaryVM
+
+<form id="addform">
+
+    <input hidden asp-for="WPCycle_Id" class="k-textbox" style="width:100%" value="@Model.WPCycle_Id">
+    <input hidden asp-for="WPMainRecordId" class="k-textbox" style="width:100%" value="@Model.WPMainRecordId">
+    <input hidden asp-for="Tasks_Ident" class="k-textbox" style="width:100%" value="@Model.Tasks_Ident">
+    <input hidden asp-for="Directorate_Id" class="k-textbox" style="width:100%" value="@Model.Directorate_Id">
+    <input hidden asp-for="Employee_IdVM" class="k-textbox" style="width:100%" value="@Model.Employee_IdVM">
+
+    @* <h6 class="mr-2">@Model.ProjectName</h6> *@
+    @* <ul>
+        <li>@Model.ProjectName</li>       
+    </ul> *@
+    @* <div class="separator-breadcrumb border-top"></div> *@
+
+       <div class="alert alert-warning" role="alert">
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+            <strong>TASK NOTES:</strong> @Model.TaskNotesDisplay
+    </div>
+    <br \>
+
+     <div class="row" style="display: flex; justify-content: center;">
+                    <!-- ICON BG-->
+ 
+                    <div class="col-md-5">
+                        <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                            <div class="card-body text-center"><i class="i-Financial"></i>
+                                <div class="content" style="text-align: left;">
+                                    <p class="text-muted mt-2 mb-0" style="width: 100px;">MS Budget</p>
+                                    <p class="text-primary text-19 line-height-1 mb-2" style="width: 130px;">$@Model.MSBudget</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+             
+                   <div class="col-md-5">
+                        <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                            <div class="card-body text-center"><i class="i-Money-2"></i>
+                                <div class="content" style="text-align: left;">
+                                    <p class="text-muted mt-2 mb-0" style="width: 100px;">DP Budget</p>
+                                    <p class="text-primary text-19 line-height-1 mb-2" style="width: 130px;">$@Model.DPBudget</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+    </div>
+
+                @* <br \>
+ 
+ 
+ 
+ 
+ 
+ <div class="row" style="display: flex; justify-content: center;">
+                <div class="col-md-11" style="width: 700px">
+                        <div class="card mb-4">
+                            <div class="card-body p-0">
+                                <h5 class="card-title m-0 p-3">Last 20 Day Leads</h5>
+                                <div id="echart3" style="height: 360px;"></div>
+                            </div>
+                        </div>
+                    </div>
+ </div> *@
+
+                     <div class="row" style="display: flex; justify-content: center;">
+                            <div class="col-md-11" style="width: 570px">
+                                <div class="card o-hidden mb-4" >
+                                    <div class="card-header d-flex align-items-center border-0" style="background-color: #ebeff5; padding-top: 0.4rem; padding-bottom: 0.4rem;">
+                                        <h3 class="w-50 float-left card-title m-0">Outcomes</h3>
+                                    
+                                    </div>
+                                    <div>
+                                        <div class="table-responsive">
+                                            <table class="table text-center" id="user_table">
+                                              
+                                                <tbody>
+                                                    @foreach (var rec in Model.Outcomes)
+                                                    {
+                                                        <tr>
+                                                            <th scope="row" style="width: 5%;"><span class="badge badge-success">@rec.Count_IdString</span></th>
+                                                            <td style="text-align: left;">@rec.Outcome</td>
+                                                        </tr>
+                                                        
+                                                    }
+                                                    
+                                               
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+ 
+
+
+                     <div class="row" style="display: flex; justify-content: center;">
+                            <div class="col-md-11" style="width: 570px">
+                                <div class="card o-hidden mb-4" >
+                                   <div class="card-header d-flex align-items-center border-0" style="background-color: #ebeff5; padding-top: 0.4rem; padding-bottom: 0.4rem;">
+                                        <h3 class="w-50 float-left card-title m-0">Outputs</h3>
+                                    
+                                    </div>
+                                    <div>
+                                        <div class="table-responsive">
+                                            <table class="table text-center" id="user_table">
+                                                <tbody>
+                                                    @foreach (var rec in Model.Outputs)
+                                                    {
+                                                        <tr>
+                                                            <th scope="row" style="width: 5%;"><span class="badge badge-success">@rec.Count_IdString</span></th>
+                                                            <td style="width: 75%; text-align: left;">@rec.WPOutput_IdOBVM</td>
+                                                            <td style="width: 20%; text-align: right;">$@rec.Output_BudgetAmountOBVMString</td>
+                                                        </tr>  
+                                                    }
+
+                                                    
+                                                   
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+ 
+
+    
+    <div class="row" style="display: flex; justify-content: center;">
+                    <!-- ICON BG-->
+ 
+                    <div class="col-md-5">
+                        <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                            <div class="card-body text-center"><i class="i-Management"></i>
+                                <div class="content" style="text-align: left;">
+                                    <p class="text-muted mt-2 mb-0" style="width: 100px;">Procurement</p>
+                                    <p class="text-primary text-19 line-height-1 mb-2" style="width: 130px;">$@Model.ProcurementBudget</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+             
+                   <div class="col-md-5">
+                        <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                            <div class="card-body text-center"><i class="i-Plane"></i>
+                                <div class="content" style="text-align: left;">
+                                    <p class="text-muted mt-2 mb-0" style="width: 100px;">Mobility</p>
+                                    <p class="text-primary text-19 line-height-1 mb-2" style="width: 130px;">$@Model.MobilityBudget</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+    </div>
+
+    <div class="row" style="display: flex; justify-content: center;">
+                    <!-- ICON BG-->
+ 
+                    <div class="col-md-5">
+                        <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                            <div class="card-body text-center"><i class="i-Speach-Bubbles"></i>
+                                <div class="content" style="text-align: left;">
+                                    <p class="text-muted mt-2 mb-0" style="width: 100px;">Comms.</p>
+                                    <p class="text-primary text-19 line-height-1 mb-2" style="width: 130px;">$@Model.CommsBudget</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+             
+                   <div class="col-md-5">
+                        <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                            <div class="card-body text-center"><i class="i-File-Edit"></i>
+                                <div class="content" style="text-align: left;">
+                                    <p class="text-muted mt-2 mb-0" style="width: 100px;">Others</p>
+                                    <p class="text-primary text-19 line-height-1 mb-2" style="width: 130px;">$@Model.OthersBudget</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+    </div>
+
+    <h6 style="color:#807878">Notes</h6>
+@Html.TextAreaFor(model => model.TaskNotes, new { @class = "k-textbox", style = "width: 100%;", value="", rows="3"})
+
+<br />
+<br />
+                <div id="targetDivStaffa_act" class="rssedStaffa_act">
+                </div>
+                <br />
+                <br />
+
+
+
+
+         <div style="align-content:center; text-align:center">
+                    <a class="k-button" id="btnSubmita_act">
+                        <span class="k-icon k-i-save"></span> Approve
+                    </a>
+
+                    <a class="k-button" id="btnCloseStaffa_act">
+                        <span class="k-icon k-i-cancel"></span> Close
+                    </a>
+        </div>
+ 
+
+
+
+
+
+</form>
+
+
+
+
+
+
+
+
+<script>
+
+$("#btnCloseStaffa_act").click(function () {
+        $(".k-window-content").each(function () {
+            $(this).data("kendoWindow").close();
+        });
+    });
+
+
+    $("#btnSubmita_act").click(function (e) {
+
+        var mainrecordident = $("#WPMainRecordId").val(); 
+        var empid = $("#Employee_IdVM").val(); 
+
+
+         $.ajax({
+                type: "POST",
+                url: '/Admin/ReviewAndApproveWorkplanOCEODirectorate',     //your action
+                data: $('#addform').serialize(),   //your form name.it takes all the values of model
+                dataType: 'json',
+                success: function (result) {
+                    var response = result.rtnmsg;
+                 
+
+
+                    if (response == "success") {
+                        $('#targetDivStaffa_act').empty();
+                        $('<span class="alert alert-success" style="display: block;font-size: 100%">Success : Workplan Successfully Approved and Submitted to the Director. </span>').appendTo('.rssedStaffa_act');
+
+                        var grid = $("#gridapproval").data("kendoGrid"); 
+                        grid.dataSource.transport.options.read.url = "/Admin/RequestWorkplansApprovalOCEOLevel_Read/?empid=" + empid;
+                        grid.dataSource.read();
+                        grid.refresh();
+
+                        //In case signalR does not work
+                        document.getElementById("workplandeptmain").innerHTML = result.workplandeptmain;
+                        document.getElementById("wpprocesstotal").innerHTML = result.wpprocesstotal;
+                        document.getElementById("wpprocesstask").innerHTML = result.wpprocesstask;
+
+
+                    
+                    }
+                    else if (response == "alreadysubmitted") {
+                            $('#targetDivStaffa_act').empty();
+                            $('<span class="alert alert-danger" style="display: block;font-size: 100%">Workplan already approved at this level. </span>').appendTo('.rssedStaffa_act');
+                            //$('#targetDivStaffa').empty();
+                    }
+                    else if (response == "nohead") {
+                            $('#targetDivStaffa_act').empty();
+                            $('<span class="alert alert-danger" style="display: block;font-size: 100%">No Head of OCEO Assigned. Please contact the system administrator. </span>').appendTo('.rssedStaffa_act');
+                            //$('#targetDivStaffa').empty();
+                    }
+                    else if (response == "notprimarydivision") {
+                            $('#targetDivStaffa_act').empty();
+                            $('<span class="alert alert-danger" style="display: block;font-size: 100%">The project or programme is not mapped to your primary division or unit. </span>').appendTo('.rssedStaffa_act');
+                            //$('#targetDivStaffa').empty();
+                    }
+                   
+                    else {
+                            $('#targetDivStaffa_act').empty();
+                            $('<span class="alert alert-danger" style="display: block;font-size: 100%">Unknown Error: Please try Again </span>').appendTo('.rssedStaffa_act');
+                            //$('#targetDivStaffa').empty();
+                    }
+
+                },
+                error: function (data) {
+                        $('#targetDivStaffa_act').empty();
+                        $('<span class="alert alert-danger" style="display: block;font-size: 100%">Error: Error Occurred whiles saving </span>').appendTo('.rssedStaffa_act');
+                        //$('#targetDivStaffa').empty();
+                }
+            }); 
+
+
+    });
+
+function GeneratePDFReport() {
+    var cycleid = $("#WPCycle_Id").val();  
+    var dirid = $("#Directorate_Id").val();
+
+
+    var url="/NEPADStaff/DirectorateWorkplanDraftPDF?cycleid="+cycleid+"&dirid=" + dirid;
+
+    redirect_blank(url);
+   
+
+
+ 
+}
+
+function GenerateSummaryReport() {
+    var transid = $("#WPCycle_Id").val();  
+
+    var url="/NEPADStaff/InstitutionalWorkplanDraftSummary?transid=" + transid;
+
+    redirect_blank(url);
+   
+
+
+ 
+}
+
+
+
+
+
+function GenerateRiskReport() {
+    var cycleid = $("#WPCycle_Id").val();  
+
+    var url="/NEPADStaff/InstitutionalWorkplanDraftRiskPDF?cycleid=" + cycleid;
+
+    redirect_blank(url);
+   
+
+
+ 
+}
+
+function GenerateMobilityReport() {
+    var cycleid = $("#WPCycle_Id").val();  
+
+    var url="/NEPADStaff/InstitutionalWorkplanDraftMobilityPDF?cycleid=" + cycleid;
+
+    redirect_blank(url);
+   
+
+
+ 
+}
+
+function GenerateProcurementReport() {
+    var cycleid = $("#WPCycle_Id").val();  
+
+    var url="/NEPADStaff/InstitutionalWorkplanDraftProcurementPDF?cycleid=" + cycleid;
+
+    redirect_blank(url);
+   
+
+
+ 
+}
+
+function GenerateCommunicationReport() {
+    var cycleid = $("#WPCycle_Id").val();  
+
+    var url="/NEPADStaff/InstitutionalWorkplanDraftCommunicationPDF?cycleid=" + cycleid;
+
+    redirect_blank(url);
+   
+
+
+ 
+}
+
+function redirect_blank(url) {
+  var a = document.createElement('a');
+  a.target="_blank";
+  a.href=url;
+  a.click();
+}
+
+    
+$("#btnCloseStaffa").click(function () {
+    $(".k-window-content").each(function () {
+                $(this).data("kendoWindow").close();
+            });
+});
+
+
+
+$("#btnSubmita").click(function () {
+    var divid = $("#Division_Id").val();  
+    var indicator_txt = $("#Record_Name").val();  
+    var indicator_type = $("#Indicator_Type_Ident").val();  
+    var recid = $("#Employee_Id").val();  
+
+    if(divid === "" && typeof divid === "string")
+    {
+        $('#targetDivStaffa').empty();
+        $('<span class="alert alert-warning" style="display: block;font-size: 100%">No Selection : Please select division. </span>').appendTo('.rssedStaffa');
+
+    }
+    else if (indicator_txt === "" && typeof indicator_txt === "string")
+    {
+        $('#targetDivStaffa').empty();
+        $('<span class="alert alert-warning" style="display: block;font-size: 100%">Please provide the text for the indicator. </span>').appendTo('.rssedStaffa');
+    }
+    else if (indicator_type === "" && typeof indicator_type === "string")
+    {
+        $('#targetDivStaffa').empty();
+        $('<span class="alert alert-warning" style="display: block;font-size: 100%">Selection : Please select the type of indicator.  </span>').appendTo('.rssedStaffa');
+    }
+    else{
+        $.ajax({
+            type: "POST",
+            url: '/Admin/AddDivisionKPI',     //your action
+            data: $('#addform').serialize(),   //your form name.it takes all the values of model
+            dataType: 'json',
+            success: function (result) {
+                var response = result.rtnmsg;
+
+                if (response == "success") {
+                            $('#targetDivStaffa').empty();
+                            $('<span class="alert alert-success" style="display: block;font-size: 100%">Success : Indicator Saved Successfully. </span>').appendTo('.rssedStaffa');
+
+                             
+                            var grid = $("#gridkpis").data("kendoGrid"); 
+
+                            grid.dataSource.transport.options.read.url = "/Admin/DivisionTransKPIs_Read/?recid=" + recid;
+                            grid.dataSource.read();
+                            grid.refresh();
+
+                }
+                else if (response == "pkerror") {
+                        $('#targetDivStaffa').empty();
+                        $('<span class="alert alert-danger" style="display: block;font-size: 100%">Error: Unable to Save. Indicator Already Exist.  Please use different options </span>').appendTo('.rssedStaffa');
+                        //$('#targetDivStaffa').empty();
+                }
+                else if (response == "createerror") {
+                        $('#targetDivStaffa').empty();
+                        $('<span class="alert alert-danger" style="display: block;font-size: 100%">Error: Unable to save indicator</span>').appendTo('.rssedStaffa');
+                        //$('#targetDivStaffa').empty();
+                }
+                else if (response == "doesnotexist") {
+                        $('#targetDivStaffa').empty();
+                        $('<span class="alert alert-danger" style="display: block;font-size: 100%">No Record: Indicator does not exist</span>').appendTo('.rssedStaffa');
+                        //$('#targetDivStaffa').empty();
+                }
+                else {
+                        $('#targetDivStaffa').empty();
+                        $('<span class="alert alert-danger" style="display: block;font-size: 100%">Unknown Error: Please try Again </span>').appendTo('.rssedStaffa');
+                        //$('#targetDivStaffa').empty();
+                }
+
+            },
+            error: function (data) {
+                    $('#targetDivStaffa').empty();
+                    $('<span class="alert alert-danger" style="display: block;font-size: 100%">Error: Error Occurred whiles saving </span>').appendTo('.rssedStaffa');
+                    //$('#targetDivStaffa').empty();
+            }
+        })
+    }
+    
+        return false;
+    });
+</script>
+
+
+
+
+
+
+
+
+
+
+

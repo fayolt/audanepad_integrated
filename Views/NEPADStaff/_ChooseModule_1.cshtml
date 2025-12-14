@@ -1,0 +1,380 @@
+
+
+
+
+@model WorkplansViewModel
+
+
+
+
+<form id="addform">
+
+    <input hidden asp-for="Employee_Id" class="k-textbox" style="width:100%" value="@Model.Employee_Id">
+    <div style="padding: 1.25rem;">
+
+         <!-- section 1-->
+                <section class="ul-widget-stat-s1">
+                    <div class="row">
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                                <div class="card-body text-center"><i class="i-Folders text-success"></i>
+                                    <div class="content">
+                                        <p class="text-muted mt-2 mb-0">Programming</p>
+                                        <p class="text-primary text-24 line-height-1 mb-2">Planning</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                                <div class="card-body text-center"><i class="i-Arrow-Next text-success"></i>
+                                    <div class="content">
+                                        <p class="text-muted mt-2 mb-0">Programme</p>
+                                        <p class="text-primary text-24 line-height-1 mb-2">Delivery</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                                <div class="card-body text-center"><i class="i-Bar-Chart text-success"></i>
+                                    <div class="content">
+                                        <p class="text-muted mt-2 mb-0">Reporting</p>
+                                        <p class="text-primary text-24 line-height-1 mb-2">Evaluation</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                                <div class="card-body text-center"><i class="i-Money-Bag text-success"></i>
+                                    <div class="content">
+                                        <p class="text-muted mt-2 mb-0">Resource</p>
+                                        <p class="text-primary text-24 line-height-1 mb-2">Mobilization</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- end:: section 1-->
+
+
+                <section class="ul-widget-stat-s1">
+                    <div class="row" style="text-align: center; justify-content: center;">
+                     
+                        <!-- basic-area no 22 chart-->
+                      <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                                <div class="card-body text-center"><i class="i-Gears text-primary"></i>
+                                    <div class="content">
+                                        <p class="text-muted mt-2 mb-0">ERP</p>
+                                        <p class="text-primary text-24 line-height-1 mb-2">SAP</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- basic area no 23 chart-->
+                      
+                    </div>
+                </section>
+
+
+                <section class="ul-widget-stat-s1">
+                    <div class="row">
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                                <div class="card-body text-center"><i class="i-Business-ManWoman text-warning"></i>
+                                    <div class="content">
+                                        <p class="text-muted mt-2 mb-0">Human</p>
+                                        <p class="text-primary text-24 line-height-1 mb-2">Resource</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                                <div class="card-body text-center"><i class="i-Money-2 text-warning"></i>
+                                    <div class="content">
+                                        <p class="text-muted mt-2 mb-0">Finance</p>
+                                        <p class="text-primary text-24 line-height-1 mb-2">Finance</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                                <div class="card-body text-center"><i class="i-Suitcase text-warning"></i>
+                                    <div class="content">
+                                        <p class="text-muted mt-2 mb-0">Procurement</p>
+                                        <p class="text-primary text-24 line-height-1 mb-2">Procurement</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                                <div class="card-body text-center"><i class="i-University1 text-warning"></i>
+                                    <div class="content">
+                                        <p class="text-muted mt-2 mb-0">Administration</p>
+                                        <p class="text-primary text-24 line-height-1 mb-2">Admin</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+        
+ 
+    </div>
+
+
+
+
+
+</form>
+
+
+
+<style>
+
+/*SWITCH ON*/
+
+    .k-switch-on .k-switch-container {
+        border-color: #13ad28;
+        color: #c5fcd4;
+        background-color: #c5fcd4;
+    }
+
+    .k-switch-on .k-switch-handle {
+        border-color: #13ad28;
+        color: #fff;
+        background-color: #13ad28
+    }
+
+    .k-switch-on:hover .k-switch-container {
+        border-color: #13ad28;
+        color: #c5fcd4;
+        background-color: #c5fcd4;
+    }
+
+    .k-switch-on:hover .k-switch-handle {
+        border-color: #13ad28;
+        color: #fff;
+        background-color: #13ad28;
+    }
+
+
+    .k-switch-on:active .k-switch-container {
+        border-color: #13ad28;
+        color: #c5fcd4;
+        background-color: #c5fcd4
+    }
+
+    .k-switch-on:active .k-switch-handle {
+        border-color: #13ad28;
+        color: #fff;
+        background-color: #13ad28
+    }
+
+
+
+    .k-switch-on:visited .k-switch-container {
+        border-color: #13ad28;
+        color: #c5fcd4;
+        background-color: #c5fcd4;
+    }
+
+    .k-switch-on:visited .k-switch-handle{
+        border-color: #13ad28;
+        color: #fff;
+        background-color: #13ad28;
+    }
+
+
+    .k-switch-on:focus .k-switch-container {
+        border-color: #13ad28;
+        color: #c5fcd4;
+        background-color: #c5fcd4;
+    }
+
+    .k-switch-on:focus .k-switch-handle {
+        border-color: #13ad28;
+        color: #fff;
+        background-color: #13ad28;
+    }
+
+
+
+
+    /*SWITCH OFF*/
+
+    .k-switch-off .k-switch-container {
+        border-color: #c5c7c9;
+        color: #fff;
+        background-color: #fff;
+    }
+
+    .k-switch-off .k-switch-handle {
+        border-color: #c5c7c9;
+        color: #fff;
+        background-color: #c5c7c9;
+    }
+
+
+
+    .k-switch-off:hover .k-switch-container {
+        border-color: #c5c7c9;
+        color: #fff;
+        background-color: #fff;
+    }
+
+    .k-switch-off:hover .k-switch-handle {
+        border-color: #c5c7c9;
+        color: #fff;
+        background-color: #c5c7c9;
+    }
+
+
+    .k-switch-off:active .k-switch-container {
+        border-color: #c5c7c9;
+        color: #fff;
+        background-color: #fff;
+    }
+
+    .k-switch-off:active .k-switch-handle {
+        border-color: #c5c7c9;
+        color: #fff;
+        background-color: #c5c7c9;
+    }
+
+
+    .k-switch-off:visited .k-switch-container {
+        border-color: #c5c7c9;
+        color: #fff;
+        background-color: #fff;
+    }
+
+    .k-switch-off:visited .k-switch-handle {
+        border-color: #c5c7c9;
+        color: #fff;
+        background-color: #c5c7c9;
+    }
+
+    .k-switch-off:focus .k-switch-container {
+        border-color: #c5c7c9;
+        color: #fff;
+        background-color: #fff;
+    }
+
+    .k-switch-off:focus .k-switch-handle {
+        border-color: #c5c7c9;
+        color: #fff;
+        background-color: #c5c7c9;
+    }
+
+
+
+</style>
+
+
+
+
+<script>
+
+
+
+    
+$("#btnCloseStaffa").click(function () {
+    $(".k-window-content").each(function () {
+                $(this).data("kendoWindow").close();
+            });
+});
+
+
+
+$("#btnSubmita").click(function () {
+    var fyearval= $("#FYearIdent").val();  
+    var fperiodval = $("#FPeriodIdent").val();  
+
+    if(fyearval === "" && typeof fyearval === "string")
+    {
+        $('#targetDivStaffa').empty();
+        $('<span class="alert alert-warning" style="display: block;font-size: 100%">No Selection : Please select year. </span>').appendTo('.rssedStaffa');
+
+    }
+    else if (fperiodval === "" && typeof fperiodval === "string")
+    {
+        $('#targetDivStaffa').empty();
+        $('<span class="alert alert-warning" style="display: block;font-size: 100%">No Selection : Please select period. </span>').appendTo('.rssedStaffa');
+    }
+    else{
+        $.ajax({
+            type: "POST",
+            url: '/Admin/AddWorkplanCycle',     //your action
+            data: $('#addform').serialize(),   //your form name.it takes all the values of model
+            dataType: 'json',
+            success: function (result) {
+                var response = result.rtnmsg;
+
+                if (response == "success") {
+                            $('#targetDivStaffa').empty();
+                            $('<span class="alert alert-success" style="display: block;font-size: 100%">Success : Cycle Saved Successfully. </span>').appendTo('.rssedStaffa');
+
+                             
+                            var grid = $("#grid").data("kendoGrid"); 
+
+                            grid.dataSource.transport.options.read.url = "/Admin/WorkplanCurrentCycles_Read";
+                            grid.dataSource.read();
+                            grid.refresh();
+
+                }
+                else if (response == "pkerror") {
+                        $('#targetDivStaffa').empty();
+                        $('<span class="alert alert-danger" style="display: block;font-size: 100%">Error: Unable to Save. Cycle Already Exist.  Please Select different options </span>').appendTo('.rssedStaffa');
+                        //$('#targetDivStaffa').empty();
+                }
+                else if (response == "futuredate") {
+                        $('#targetDivStaffa').empty();
+                        $('<span class="alert alert-danger" style="display: block;font-size: 100%">Error: Unable to Save. Period End Date should be a future date </span>').appendTo('.rssedStaffa');
+                        //$('#targetDivStaffa').empty();
+                }
+                else if (response == "createerror") {
+                        $('#targetDivStaffa').empty();
+                        $('<span class="alert alert-danger" style="display: block;font-size: 100%">Error: Unable to create cycle</span>').appendTo('.rssedStaffa');
+                        //$('#targetDivStaffa').empty();
+                }
+                else if (response == "doesnotexist") {
+                        $('#targetDivStaffa').empty();
+                        $('<span class="alert alert-danger" style="display: block;font-size: 100%">No Record: Cycle does not exist</span>').appendTo('.rssedStaffa');
+                        //$('#targetDivStaffa').empty();
+                }
+                else {
+                        $('#targetDivStaffa').empty();
+                        $('<span class="alert alert-danger" style="display: block;font-size: 100%">Unknown Error: Please try Again </span>').appendTo('.rssedStaffa');
+                        //$('#targetDivStaffa').empty();
+                }
+
+            },
+            error: function (data) {
+                    $('#targetDivStaffa').empty();
+                    $('<span class="alert alert-danger" style="display: block;font-size: 100%">Error: Error Occurred whiles saving </span>').appendTo('.rssedStaffa');
+                    //$('#targetDivStaffa').empty();
+            }
+        })
+    }
+    
+        return false;
+    });
+</script>
+
+
+
+
+
+
+
+
+
+
+

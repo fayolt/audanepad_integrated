@@ -1,0 +1,202 @@
+@model EmployeeViewModel
+@{
+    ViewBag.Title = "AUDA-NEPAD Integrated Information Management System";
+    Layout = "_NEPADStaffLayoutLanding";
+
+}
+<h1 style="font-family: Faktslab;">Choose AUDA-NEPAD Information Module</h1>
+ <div class="separator-breadcrumb border-top"></div>
+
+      <!-- section 1-->
+                <section class="ul-widget-stat-s1">
+                    <div class="row">
+                      
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                                <a asp-controller="nepadstaff" asp-action="index">
+                                
+                                <div class="card-body text-center">
+                                    <span id="workplandeptmain" class="badge badge-primary" style="position: absolute; border-radius: 10px; font-size: 100%">@Model.ProgrammeCategoryMain</span>
+                                    <i class="i-Folders text-success"></i>
+                                    <div class="content">
+                                      
+                                        <p class="text-muted mt-2 mb-0">Programming</p>
+                                        <p class="text-primary text-24 line-height-1 mb-2">Planning</p>
+                                       
+                                    </div>
+                                </div>
+                                </a> 
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                                <a asp-controller="nepaddelivery" asp-action="systemmessage" asp-route-sysmessage="This module is currently not active. Please contact the system administrator to activate the module for use.">
+                                <div class="card-body text-center"><i class="i-Repeat-3 text-success"></i>
+                                    <div class="content">
+                                        <p class="text-muted mt-2 mb-0">Programme</p>
+                                        <p class="text-primary text-24 line-height-1 mb-2">Delivery</p>
+                                    </div>
+                                </div>
+                                </a> 
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                                <a asp-controller="nepadevaluation" asp-action="systemmessage" asp-route-sysmessage="This module is currently not active. Please contact the system administrator to activate the module for use.">
+                                <div class="card-body text-center"><i class="i-Bar-Chart text-success"></i>
+                                    <div class="content">
+                                        <p class="text-muted mt-2 mb-0">Reporting</p>
+                                        <p class="text-primary text-24 line-height-1 mb-2">Evaluation</p>
+                                    </div>
+                                </div>
+                                </a>
+
+
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                                <a asp-controller="nepadresourcemobilization" asp-action="systemmessage" asp-route-sysmessage="This module is currently not active. Please contact the system administrator to activate the module for use.">
+                                <div class="card-body text-center"><i class="i-Money-Bag text-success"></i>
+                                    <div class="content">
+                                        <p class="text-muted mt-2 mb-0">Resource</p>
+                                        <p class="text-primary text-24 line-height-1 mb-2">Mobilization</p>
+                                    </div>
+                                </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- end:: section 1-->
+
+
+                @* <section class="ul-widget-stat-s1">
+                    <div class="row" style="text-align: center; justify-content: center;">
+                     
+                        <!-- basic-area no 22 chart-->
+                      <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                                <div class="card-body text-center"><i class="i-Gears text-warning"></i>
+                                    <div class="content">
+                                        <p class="text-muted mt-2 mb-0">ERP</p>
+                                        <p class="text-primary text-24 line-height-1 mb-2">SAP</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- basic area no 23 chart-->
+                      
+                    </div>
+                </section> *@
+
+
+                <section class="ul-widget-stat-s1">
+                    <div class="row">
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                                <a asp-controller="nepadhumanresource" asp-action="systemmessage" asp-route-sysmessage="This module is currently not active. Please contact the system administrator to activate the module for use.">
+                                <div class="card-body text-center"><i class="i-Business-ManWoman text-success"></i>
+                                    <div class="content">
+                                        <p class="text-muted mt-2 mb-0">Human</p>
+                                        <p class="text-primary text-24 line-height-1 mb-2">Resource</p>
+                                    </div>
+                                </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                                <a asp-controller="nepadfinance" asp-action="systemmessage" asp-route-sysmessage="This module is currently not active. Please contact the system administrator to activate the module for use.">
+                                <div class="card-body text-center"><i class="i-Money-2 text-success"></i>
+                                    <div class="content">
+                                        <p class="text-muted mt-2 mb-0">Finance</p>
+                                        <p class="text-primary text-24 line-height-1 mb-2">Finance</p>
+                                    </div>
+                                </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                                <a asp-controller="nepadprocurement" asp-action="index">
+                                
+                                <div class="card-body text-center">
+                                     <span id="procurementdeptmain" class="badge badge-primary" style="position: absolute; border-radius: 10px; font-size:100%">@Model.ProcurementCategoryMain</span>
+                                    <i class="i-Suitcase text-success"></i>
+                                    <div class="content">
+                                        <p class="text-muted mt-2 mb-0">Procurement</p>
+                                        <p class="text-primary text-24 line-height-1 mb-2">Procurement</p>
+                                    </div>
+                                </div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-6 col-sm-6">
+                            <div class="card card-icon-bg card-icon-bg-primary o-hidden mb-4">
+                                <div class="card-body text-center"><i class="i-Gears text-success"></i>
+                                    <div class="content">
+                                        <p class="text-muted mt-2 mb-0">ERP</p>
+                                        <p class="text-primary text-24 line-height-1 mb-2">SAP</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+    
+
+
+
+<div id="getstaffwindow">
+</div>
+<div id="windowstaff"></div>
+<div id="staffposwindow">
+</div>
+<div id="windowstaffpos">
+</div>
+
+<div id="example">
+    <div id="dialog">
+    </div>
+    <div id="undo">
+    </div>
+</div>
+
+
+
+
+
+
+<script>
+
+  $(document).ready(function(){
+   // $("#windowstaff").append("<div id='getstaffwindow'></div>");
+
+               // var wnd2 = $("#getstaffwindow").kendoWindow({
+                   // actions: ["Close"],
+                    //draggable: true,
+                   //modal: true,
+                   //animation: false,
+                   // resizable: true,
+                  //content: "/NEPADStaff/ChooseModule",
+                  // width: 950,
+                  // height: 800,
+
+                   //// title: "Add A Workplan Cycle",
+                 //  // close: onClose,
+                    //deactivate: function () {
+                       // this.destroy();
+                    //}
+
+             // }).data("kendoWindow");
+
+              // wnd2.title(false);
+              //wnd2.center().open();
+
+
+  });
+</script>
+

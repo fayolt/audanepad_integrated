@@ -1,0 +1,169 @@
+_ChooseInstitutionalWPReport
+
+_ReviewAndSubmitWorkplan
+
+WP_WorkPlanSummaryVM
+
+WPMainRecordId
+
+WP_ProcessStatus
+
+alreadysubmitted
+
+_strucDivHeadRepository
+
+Struc_DivHead
+
+
+ //Programme Procurement Tasks
+
+ procprocesstask
+ wpprocesstask
+
+WorkplanTasksforProgrammeDept
+
+TypeError: null is not an object (evaluating 'document.getElementById("procurementdeptmain").innerHTML = model_obj.ProcurementCategoryMain')
+
+
+ <li class="nav-item dropdown-sidemenu"><a href=""><i class="nav-icon i-Repeat-3"></i><span class="item-name" style="color: #003473;">Procurement Processing <span id="wpprocesstotal" class="ml-2 badge badge-pill badge-danger">@Model.WorkplanTasksforProgrammeDept</span></span><i class="dd-arrow i-Arrow-Down"></i></a>
+
+maintasks
+
+ <span id="workplandeptmain" class="badge badge-primary" style="position: absolute; border-radius: 10px;">@Model.ProgrammeCategoryMain</span>
+
+ SELECT * FROM public."WP_MainRecord"
+WHERE "WP_ProcessStatus"='Submitted to Head of Division'
+
+SELECT * FROM public."WP_MainRecord"
+WHERE "Employee_Id"=28
+
+8218309a-6e1e-4d04-97e6-07b0a22d9dc6
+
+Insights Generation for Strategic Planning & Decisions
+
+0c2a8888-88c9-4057-950f-ccb59e0f547d
+8218309a-6e1e-4d04-97e6-07b0a22d9dc6
+
+
+nodivisionhead
+
+Approving Mode
+
+
+
+
+28
+Proj=15
+
+
+
+//Programme Workplan Tasks
+            int programmeworkplantask=0;
+            var AllProgrammeWorkplanTasks_DB=_wpTasksRepository.GetRecordsByCategoryDirDivDeptTypeAndStatus("Workplan", dirid, divid, "Programme Department", "Active").ToList();
+            programmeworkplantask=AllProgrammeWorkplanTasks_DB.Count();
+
+
+
+            if(programmeworkplantask==0)
+                inputmodel.WorkplanTasksforProgrammeDept="";
+            else
+                inputmodel.ProcurementTasksforProgrammeDept=programmeworkplantask.ToString();
+
+
+var usersOfRole = await userManager.GetUsersInRoleAsync(recid);
+
+ List<DropDownListViewModel> collection_recs = new List<DropDownListViewModel>();
+
+
+  var DB_Mobilities_Recs=_wpMobilityRepository.GetRecordsByOutputId(rec_proj_output.Transaction_Id).ToList();
+  var DB_Procurement_Recs=_wpProcurementRepository.GetRecordsByOutputId(rec_proj_output.Transaction_Id).ToList();
+  var DB_Communication_Recs=_wpCommunicationRepository.GetRecordsByOutputId(rec_proj_output.Transaction_Id).ToList();
+
+
+              model.ProcurementBudget=ExcelDoubleToStringFormat(proc_budget);
+            model.MobilityBudget=ExcelDoubleToStringFormat(mob_budget);
+            model.CommsBudget=ExcelDoubleToStringFormat(coms_budget);
+            model.OthersBudget=ExcelDoubleToStringFormat(other_budget);
+
+
+  public class WP_OutcomeIndicatorsSubGridVM
+    {
+        //Inter
+        public int Count_Id { get; set; }
+        public string Count_IdString { get; set; }
+        public string Outcomes { get; set; }
+
+     }
+
+
+
+    public class WP_CycleVM
+    {
+        public string WPCycle_Id { get; set; }
+        public int Period_Id { get; set; }
+        public int Directorate_Id { get; set; }
+      
+        
+    }
+
+     public class WP_OutputBudgetVM
+    {
+         //Inter
+        public int Count_Id { get; set; }
+        public string Count_IdString { get; set; }
+        public string WPOutput_IdOBVM  { get; set; }
+        public string Output_BudgetAmountOBVMString   { get; set; }
+
+        }
+
+
+       
+        workplandraftlist
+        workplantasklist
+         WorkplanTasktList
+
+Methodology
+
+         FunctionalityNotActivated
+         functionalitynotactivated
+
+content: "/NEPADStaff/ManageOutputBudgetLink?projid=" + projid + "&fyear=" + fyear + "&fperiod=" + fperiod + "&mainrecordid=" + mainrecordid + "&outputid=" + outputid,
+
+0, 52, 115, 0.28
+
+Proc
+Management
+
+Mobi
+Plane
+
+comms
+Speach-Bubbles
+
+others
+File-Edit
+
+ content: "/NEPADStaff/ReviewAndSubmitWorkplan?mainrecordid=" + mainwprecordid,
+
+  display: flex; justify-content: center;
+rtnmainrecid
+
+
+ var wnd2 = $("#getstaffwindow").kendoWindow({
+                //actions: ["Close"],
+                draggable: true,
+                modal: true,
+                animation: false,
+                resizable: true,
+                content: "/NEPADStaff/ChooseInstitutionalWPReport?transid=" + transid,
+                width: 600,
+                height: 500,
+
+                title: "Choose Institutional Report",
+                // close: onClose,
+                deactivate: function () {
+                    this.destroy();
+                }
+
+            }).data("kendoWindow");
+            wnd2.center().open();
